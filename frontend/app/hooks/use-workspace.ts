@@ -184,3 +184,11 @@ export const useDeleteWorkspaceMutation = () => {
     },
   });
 };
+
+export const useGetAchievedDataQuery = (workspaceId: string) => {
+  return useQuery({
+    queryKey: ["workspace", workspaceId, "achieved"],
+    queryFn: async () => fetchData(`/workspaces/${workspaceId}/achieved-data`),
+    enabled: !!workspaceId,
+  });
+};
