@@ -21,6 +21,7 @@ export const useGetWorkspaceQuery = (workspaceId: string) => {
   return useQuery ({
     queryKey: ['workspace', workspaceId],
     queryFn: async () => fetchData(`/workspaces/${workspaceId}/projects`),
+    enabled: !!workspaceId,
   });
 };
 
@@ -38,6 +39,7 @@ export const useGetPublicWorkspaceProjectsQuery = (workspaceId: string) => {
   return useQuery ({
     queryKey: ['workspace', workspaceId],
     queryFn: async () => fetchData(`/workspaces/explore-workspaces/public/${workspaceId}/projects`),
+    enabled: !!workspaceId,
   });
 };
 
@@ -54,6 +56,7 @@ export const useGetPublicWorkspaceDetailsQuery = (workspaceId: string) => {
   return useQuery({
     queryKey: ["workspace", workspaceId, "details"],
     queryFn: async () => fetchData(`/workspaces/explore-workspaces/public/${workspaceId}`),
+    enabled: !!workspaceId,
   });
 };
 
@@ -62,6 +65,7 @@ export const useGetWorkspaceDetailsQuery = (workspaceId: string) => {
   return useQuery({
     queryKey: ["workspace", workspaceId, "details"],
     queryFn: async () => fetchData(`/workspaces/${workspaceId}`),
+    enabled: !!workspaceId,
   });
 };
 
