@@ -9,6 +9,7 @@ export const ActivityHistory = ({resourceId }: {resourceId: string}) => {
     const { data, isPending } = useQuery({
         queryKey: ['activity-history', resourceId],
         queryFn: () => fetchData(`/activities/${resourceId}/history`),
+        enabled: !!resourceId,
     }) as {
         data: HistoryLog[],
         isPending: boolean
