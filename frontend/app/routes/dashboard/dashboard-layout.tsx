@@ -14,14 +14,15 @@ export const clientLoader = async() => {
     return { workspaces };
 
   } catch (error) {
-    console.log(error)
+    console.log(error);
+    return { workspaces: [] };
   }
 };
 
 const DashboardLayout = () => {
     const { isAuthenticated, isLoading} = useAuth();
-    // Obtener workspaces del Loader
-    const { workspaces } = useLoaderData() as {workspaces: Workspace[]}
+    const loaderData = useLoaderData() as {workspaces: Workspace[]} | undefined;
+    const { workspaces = [] } = loaderData || {};
 
     const [isCreatingWorkspace, setIsCreatingWorkspace] = useState(false);
     const [currentWorkspace, setCurrentWorkspace] = useState<Workspace | null>(
