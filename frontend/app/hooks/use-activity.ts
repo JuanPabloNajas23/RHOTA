@@ -27,6 +27,7 @@ export const useGetActivityByIdQuery = (activityId: string) => {
   return useQuery({
     queryKey: ["activity", activityId],
     queryFn: () => fetchData(`/activities/${activityId}`),
+    enabled: !!activityId,
   });
 };
 
@@ -215,6 +216,7 @@ export const useGetCommentsActivityByIdQuery = (activityId: string) => {
   return useQuery({
     queryKey: ["comments", activityId],
     queryFn: () => fetchData(`/activities/${activityId}/comments`),
+    enabled: !!activityId,
   });
 };
 

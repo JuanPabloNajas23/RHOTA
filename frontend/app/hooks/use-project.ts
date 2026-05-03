@@ -26,14 +26,16 @@ export const UseCreateProject = () => {
 export const useGetProjectBacklogDetailsQuery = (projectId: string) => {
   return useQuery({
     queryKey: ['project', projectId],
-    queryFn: () => fetchData(`/projects/${projectId}/backlog`)
+    queryFn: () => fetchData(`/projects/${projectId}/backlog`),
+    enabled: !!projectId,
   })
 }
 
 export const useProjectBacklogActivitiesQuery = (projectId: string) => {
   return useQuery({
     queryKey: ['project', projectId],
-    queryFn: () => fetchData(`/projects/${projectId}/backlog/activities`)
+    queryFn: () => fetchData(`/projects/${projectId}/backlog/activities`),
+    enabled: !!projectId,
   })
 }
 
