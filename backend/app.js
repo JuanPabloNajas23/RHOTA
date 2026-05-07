@@ -1,3 +1,6 @@
+import dns from 'dns'
+dns.setServers(['8.8.8.8', '8.8.4.4'])
+
 //? Dependencies
 
 import cors from 'cors';
@@ -34,9 +37,16 @@ app.use(
 
 app.use(morgan('dev'));
 
+console.log('URI:', process.env.MONGODB_URI);
+
 mongoose
-    .connect(process.env.MONGODB_URI)
-    .then(() => console.log('DB Conected succesfully!'))
+    .connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 5000,
+      family: 4,
+      heartbeatFrequencyMS: 10000,
+      socketTimeoutMS: 45000,
+    })
+    .then(() => console.log('DB Connected successfully!'))
     .catch((err) => console.log('Failed to connect to DB:', err));
 
 //? Sync Database Models

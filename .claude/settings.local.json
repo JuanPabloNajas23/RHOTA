@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"C:/Users/USUARIO/Desktop/PROYECTO RHOTA/Project_Manager\" add frontend/app/hooks/use-project.ts frontend/app/hooks/use-activity.ts)",
+      "Bash(git -C \"C:/Users/USUARIO/Desktop/PROYECTO RHOTA/Project_Manager\" diff --cached)"
+    ]
+  }
+}

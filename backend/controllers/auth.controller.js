@@ -127,7 +127,7 @@ const loginUser = async (req, res) => {
                     })
                 }
 
-                res.status(201).json({
+                return res.status(201).json({
                     message: 'Verification sent to your email. Please check and verify your account.',
                 });
 

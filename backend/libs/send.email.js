@@ -1,13 +1,9 @@
 import sgMail from '@sendgrid/mail'
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-sgMail.setApiKey(process.env.SEND_GRID_API);
-
-const fromEmail = process.env.FROM_EMAIL;
 
 export const sendEmail = async (to, subject, html) => {
+    sgMail.setApiKey(process.env.SEND_GRID_API);
+    const fromEmail = process.env.FROM_EMAIL;
+
     const msg = {
         to,
         from: `ProjectHub <${fromEmail}`,
