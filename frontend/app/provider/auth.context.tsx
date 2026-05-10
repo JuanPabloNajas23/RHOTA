@@ -1,8 +1,6 @@
 import type { User } from '@/types/app';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { queryClient } from './react.query.provider';
-import { useLocation, useNavigate } from 'react-router';
-import { publicRoutes } from '@/lib/app';
 
 interface AuthContextType {
     user: User | null;
@@ -19,11 +17,6 @@ export const AuthProvider = ({ children }: { children : React.ReactNode}) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
-    const navigate = useNavigate();
-    const currentPath = useLocation().pathname;
-    const isPublicRoute = publicRoutes.includes(currentPath);
-
-    //check if user is authenticated
     useEffect(() => {
         const checkAuth = async () => {
             setIsLoading(true);
@@ -35,9 +28,6 @@ export const AuthProvider = ({ children }: { children : React.ReactNode}) => {
                     setIsAuthenticated(true);
                 } else {
                     setIsAuthenticated(false);
-                    if (!isPublicRoute){
-                        navigate('/sing-in');
-                    }
                 }
 
             } catch (error) {
@@ -53,11 +43,10 @@ export const AuthProvider = ({ children }: { children : React.ReactNode}) => {
     useEffect(() => {
       const handleLogout = () => {
         logout();
-        navigate('/sign-in');
       }
       window.addEventListener('force-logout', handleLogout);
       return () => window.removeEventListener('force-logout', handleLogout);
-    }, [])
+    }, [logout])
 
     const login = async (data: any) => {
         localStorage.setItem('token', data.token);
