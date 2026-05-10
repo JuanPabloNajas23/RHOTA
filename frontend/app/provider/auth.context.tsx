@@ -17,6 +17,23 @@ export const AuthProvider = ({ children }: { children : React.ReactNode}) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
 
+    const login = async (data: any) => {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+
+        setUser(data.user);
+        setIsAuthenticated(true);
+    }
+
+    const logout = async () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+
+        setUser(null);
+        setIsAuthenticated(false);
+        queryClient.clear();
+    }
+
     useEffect(() => {
         const checkAuth = async () => {
             setIsLoading(true);
@@ -47,23 +64,6 @@ export const AuthProvider = ({ children }: { children : React.ReactNode}) => {
       window.addEventListener('force-logout', handleLogout);
       return () => window.removeEventListener('force-logout', handleLogout);
     }, [logout])
-
-    const login = async (data: any) => {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
-
-        setUser(data.user);
-        setIsAuthenticated(true);
-    }
-
-    const logout = async () => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-
-        setUser(null);
-        setIsAuthenticated(false);
-        queryClient.clear();
-    }
 
     const values = { user, isAuthenticated, isLoading, login, logout };
 
