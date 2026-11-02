@@ -5,7 +5,8 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "dev": "node --dns-result-order=ipv4first ./node_modules/nodemon/bin/nodemon.js app.js",
     "start": "node app.js"
   },
@@ -26,6 +27,8 @@
     "zod-express-middleware": "^1.4.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "@vitest/coverage-v8": "^5.1.0",
+    "nodemon": "^3.1.10",
+    "vitest": "^5.1.0"
   }
 }

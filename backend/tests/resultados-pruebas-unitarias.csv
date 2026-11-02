@@ -1,0 +1,58 @@
+ID,Archivo,Unidad probada,Entrada,Resultado esperado,Resultado
+UT-01,validate.schema,registerSchema,Datos validos completos,Aceptado,Aprobado
+UT-02,validate.schema,registerSchema - name,Nombre: 2 caracteres,Rechazado,Aprobado
+UT-03,validate.schema,registerSchema - name,Nombre: 3 caracteres,Aceptado,Aprobado
+UT-04,validate.schema,registerSchema - email,Email sin @,Rechazado,Aprobado
+UT-05,validate.schema,registerSchema - email,Email vacio,Rechazado,Aprobado
+UT-06,validate.schema,registerSchema - password,Contraseña: 7 caracteres,Rechazado,Aprobado
+UT-07,validate.schema,registerSchema - password,Contraseña: 8 caracteres,Aceptado,Aprobado
+UT-08,validate.schema,registerSchema - university,Universidad vacia,Rechazado,Aprobado
+UT-09,validate.schema,registerSchema - university,Universidad: 51 caracteres,Rechazado,Aprobado
+UT-10,validate.schema,registerSchema - semester,Semestre: 0,Rechazado,Aprobado
+UT-11,validate.schema,registerSchema - semester,Semestre: 1,Aceptado,Aprobado
+UT-12,validate.schema,registerSchema - semester,Semestre: 12,Aceptado,Aprobado
+UT-13,validate.schema,registerSchema - semester,Semestre: 13,Rechazado,Aprobado
+UT-14,validate.schema,registerSchema,Campos obligatorios ausentes,Rechazado,Aprobado
+UT-15,validate.schema,registerSchema - career,Carrera vacia,Rechazado,Aprobado
+UT-16,validate.schema,workspaceSchema,Workspace valido completo,Aceptado,Aprobado
+UT-17,validate.schema,workspaceSchema - name,Nombre vacio,Rechazado,Aprobado
+UT-18,validate.schema,workspaceSchema - name,Nombre: 1 caracter,Aceptado,Aprobado
+UT-19,validate.schema,workspaceSchema - color,Color vacio,Rechazado,Aprobado
+UT-20,validate.schema,workspaceSchema - description,Description opcional,Aceptado,Aprobado
+UT-21,validate.schema,projectSchema,Proyecto valido completo,Aceptado,Aprobado
+UT-22,validate.schema,projectSchema - title,Titulo: 2 caracteres,Rechazado,Aprobado
+UT-23,validate.schema,projectSchema - title,Titulo: 3 caracteres,Aceptado,Aprobado
+UT-24,validate.schema,projectSchema - status,Status invalido,Rechazado,Aprobado
+UT-25,validate.schema,projectSchema - status,Todos los status validos,Aceptado (5 casos),Aprobado
+UT-26,validate.schema,projectSchema - members,Role invalido en members,Rechazado,Aprobado
+UT-27,validate.schema,projectSchema,Minimos datos requeridos,Aceptado,Aprobado
+UT-28,validate.schema,activitySchema,Activity valida completa,Aceptado,Aprobado
+UT-29,validate.schema,activitySchema - title,Titulo vacio,Rechazado,Aprobado
+UT-30,validate.schema,activitySchema - typeOf,TypeOf invalido,Rechazado,Aprobado
+UT-31,validate.schema,activitySchema - typeOf,Todos los typeOf validos,Aceptado (4 casos),Aprobado
+UT-32,validate.schema,activitySchema - status,Status invalido,Rechazado,Aprobado
+UT-33,validate.schema,activitySchema - assignees,Assignees vacio,Rechazado,Aprobado
+UT-34,validate.schema,activitySchema - assignees,Un assignee (minimo),Aceptado,Aprobado
+UT-35,validate.schema,activitySchema - priority,Priority invalida,Rechazado,Aprobado
+UT-36,validate.schema,activitySchema - description,Description opcional,Aceptado,Aprobado
+UT-37,validate.schema,inviteMemberSchema,Invitacion valida,Aceptado,Aprobado
+UT-38,validate.schema,inviteMemberSchema - email,Email invalido,Rechazado,Aprobado
+UT-39,validate.schema,inviteMemberSchema - role,Role invalido,Rechazado,Aprobado
+UT-40,validate.schema,inviteMemberSchema - role,Todos los roles validos,Aceptado (3 casos),Aprobado
+UT-41,validate.schema,tokenSchema,Token valido,Aceptado,Aprobado
+UT-42,validate.schema,tokenSchema,Token vacio,Rechazado,Aprobado
+UT-43,validate.schema,updateStartSprintSchema,Sprint valido (duracion predefinida),Aceptado,Aprobado
+UT-44,validate.schema,updateStartSprintSchema,Sprint customizado,Aceptado,Aprobado
+UT-45,validate.schema,updateStartSprintSchema,Duracion invalida,Rechazado,Aprobado
+UT-46,validate.schema,updateStartSprintSchema - duration,Todas las duraciones validas,Aceptado (5 casos),Aprobado
+UT-47,auth.middleware,authMiddleware,Sin token en header,Rechazo con 401,Aprobado
+UT-48,auth.middleware,authMiddleware,Authorization sin formato Bearer,Rechazo con 401,Aprobado
+UT-49,auth.middleware,authMiddleware,Token invalido (jwt.verify error),Rechazo con 401,Aprobado
+UT-50,auth.middleware,authMiddleware,Token expirado,Rechazo con 401,Aprobado
+UT-51,auth.middleware,authMiddleware,Token valido - usuario no existe,Rechazo con 401,Aprobado
+UT-52,auth.middleware,authMiddleware,Token valido - usuario existe,Aceptado,Aprobado
+UT-53,auth.middleware,authMiddleware,Token vacio tras Bearer,Rechazo con 401,Aprobado
+UT-54,auth.middleware,authMiddleware,JWT_SECRET invalido (error generico),Rechazo con 500,Aprobado
+UT-55,auth.middleware,authMiddleware,Usuario asignado a req.user,Aceptado,Aprobado
+UT-56,auth.middleware,authMiddleware,Authorization sin espacio separador,Rechazo con 401,Aprobado
+UT-57,auth.middleware,authMiddleware,Espacios multiples (token vacio),Rechazo con 401,Aprobado
